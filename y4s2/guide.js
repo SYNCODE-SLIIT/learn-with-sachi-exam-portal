@@ -12,7 +12,7 @@
       ask: ['What took much longer than you expected?', 'What did the panel ask in the viva?', 'How did you handle a group member who fell behind?']
     },
     IT4020: {
-      split: [['Final exam', 50], ['Assignments', 50]], from: 'From the 2017 outline. Check CourseWeb for this year.',
+      split: [['Final exam', 50], ['Assignments', 50]], from: 'From the 2017 outline.',
       prep: ['Revise Java interfaces, inner classes and collections. Lambdas build on them.', 'Rewrite five anonymous classes as lambda expressions.', 'Clean up one long method from an old project.', 'Build two small APIs and put a gateway in front of them.'],
       ask: ['What were the assignments, and how big were they?', 'Which topics came up in the final exam?', 'Did the topics change for your batch?']
     },

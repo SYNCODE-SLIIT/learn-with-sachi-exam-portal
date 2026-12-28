@@ -52,6 +52,33 @@ h1:focus, main:focus, h3:focus { outline: none; box-shadow: none; }
 @media (hover: hover) { .book:hover { transform: translateY(-16px); } }
 .book:focus-within { z-index: 2; }
 
+/* ---------- all modules at a glance ---------- */
+.intro .more { display: inline-block; margin-left: 18px; font-weight: 600; line-height: 44px; text-underline-offset: 4px; }
+.glance { background: var(--paper); padding: 40px var(--pad) 48px; }
+.glance + .enrol { border-top: 3px solid var(--ink); }
+.g-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 8px 32px; }
+.g-head h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.05; font-weight: 800; letter-spacing: -.025em; } .g-head h2:focus { outline: none; box-shadow: none; }
+.g-key { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; } .g-key span { display: inline-flex; align-items: center; gap: 8px; } .g-key i { width: 18px; height: 18px; border: 2px solid var(--ink); }
+.g-kind { font-size: 17px; font-weight: 600; margin: 18px 0 4px; }
+.g-list > li { border-bottom: 1px solid var(--rule); } .g-list > li:first-child { border-top: 2px solid var(--ink); }
+.glance summary { display: grid; grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1.25fr) 20px; gap: 6px 20px; align-items: center; min-height: 54px; padding: 6px 0; cursor: pointer; list-style: none; } .glance summary::-webkit-details-marker { display: none; }
+.glance summary:hover .g-name { text-decoration: underline; text-underline-offset: 4px; }
+.g-code { background: var(--c); color: var(--t); font-size: 15px; font-weight: 700; line-height: 36px; text-align: center; box-shadow: inset 0 0 0 1px var(--rule); }
+.g-name { font-size: 20px; font-weight: 700; line-height: 1.2; } .g-name small { display: inline-block; margin-left: 10px; font-size: 15px; font-weight: 400; color: var(--mute); }
+.g-bar { display: flex; height: 32px; border: 2px solid var(--ink); } .g-bar i { flex-basis: 0; min-width: 0; font-style: normal; font-weight: 700; font-size: 15px; line-height: 28px; text-align: center; } .g-bar i + i { border-left: 2px solid var(--ink); }
+.g-fin { background: var(--ink); color: var(--sun); } .g-mid { background: var(--sun); } .g-cw { background: #fff; } .g-none { color: var(--mute); }
+.g-x { width: 14px; height: 14px; background: linear-gradient(var(--ink), var(--ink)) center / 14px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 14px no-repeat; } [open] > summary > .g-x { background: linear-gradient(var(--ink), var(--ink)) center / 14px 2px no-repeat; }
+.glance summary i { border-bottom: 0; } .glance summary .g-bar i { text-decoration: none; } .glance [open] > summary .g-marks, .glance [open] > summary .g-bar { text-decoration: none; }
+.g-in .src { margin-top: 8px; }
+.g-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px 40px; padding: 14px 0 28px; } .g-in h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+.g-in li { padding: 5px 0; line-height: 1.35; } .g-in ol { list-style: decimal; padding-left: 1.5em; } .g-split li { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--rule); } .g-prep li { border-bottom: 1px solid var(--rule); }
+.g-in dl > div { grid-template-columns: 1fr; padding: 6px 0; } .g-in dt { font-size: 15px; } .g-in dd { font-weight: 500; line-height: 1.35; }
+.g-go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; font-weight: 600; } .g-go a:not(.btn) { line-height: 44px; text-underline-offset: 4px; }
+@media (max-width: 860px) {
+  .glance summary { grid-template-columns: 70px minmax(0, 1fr) 18px; padding: 12px 0; } .g-marks { grid-column: 1 / -1; grid-row: 2; } .g-name { font-size: 18px; } .g-name small { display: block; margin: 2px 0 0; }
+  .intro .more { margin-left: 14px; }
+}
+
 /* ---------- enrolment list ---------- */
 .enrol { background: var(--paper); padding: 56px var(--pad) 64px; display: grid; grid-template-columns: 1fr 2.4fr; gap: 24px 56px; }
 .enrol h2, .page h2 { font-size: 30px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; margin-bottom: 10px; }

@@ -32,6 +32,29 @@
   }
   const keyBtn = (m) => `<button type="button" class="key" data-copy="${m.code}" aria-label="Copy enrolment key ${m.code}"><code>${m.code}</code><span>Copy key</span></button>`;
 
+  /* every module on one screen: marks as a bar, opens for the details */
+  const kindOf = (t) => /^final exam/i.test(t) ? 'fin' : /^mid/i.test(t) ? 'mid' : 'cw';
+  const firstSlide = (m) => { const k = M.filter((x) => x.kind === m.kind).indexOf(m) * 4; return (m.kind === 'core' ? 3 : 4 + 4 * M.filter((x) => x.kind === 'core').length) + k; };
+  function glanceRow(m) {
+    const g = m.guide || {}, parts = m.marks ? m.marks.map((x) => [x.t, x.w]) : g.split;
+    const bar = parts ? `<span class="g-bar" aria-hidden="true">${parts.map(([t, w]) => `<i class="g-${kindOf(t)}" style="flex-grow:${w}">${w >= 5 ? w : ''}</i>`).join('')}</span><span class="sr">${parts.map(([t, w]) => esc(t) + ' ' + w + '%').join(', ')}</span>` : '<span class="g-none">Marks to be confirmed</span>';
+    const inside = m.lectures.length ? m.lectures : [];
+    return `<li><details name="glance"><summary><b class="g-code b-${m.code}">${m.code}</b><span class="g-name">${esc(m.name)}${m.credits ? `<small>${esc(m.credits)}</small>` : ''}</span><span class="g-marks">${bar}</span><i class="g-x" aria-hidden="true"></i></summary>
+      <div class="g-in">
+        ${parts ? `<div><h3>Marks</h3><ul class="g-split">${parts.map(([t, w]) => `<li><span>${esc(t)}</span><b>${w}%</b></li>`).join('')}</ul><p class="src">${esc(g.from || m.source)}</p></div>` : ''}
+        ${g.exams ? `<div><h3>${m.marks ? 'Presentations' : 'Exams'}</h3><dl>${g.exams.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></div>` : ''}
+        ${inside.length ? `<div><h3>What is inside</h3><ol>${inside.map((l) => `<li value="${l.n}">${esc(l.title)}</li>`).join('')}</ol></div>` : ''}
+        ${g.prep ? `<div><h3>Start with</h3><ul class="g-prep">${g.prep.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+        <p class="g-go"><a class="btn" href="#/${m.code}">${m.quiz ? 'Open notes and practice' : 'Open the book'}</a><a href="#/present/${firstSlide(m)}">Show the slides</a></p>
+      </div></details></li>`;
+  }
+  function glance() {
+    const group = (k, t) => `<h3 class="g-kind">${t}</h3><ul class="g-list">${M.filter((m) => m.kind === k).map(glanceRow).join('')}</ul>`;
+    return `<section class="glance" id="glance"><div class="g-head"><h2 tabindex="-1">The final semester at a glance</h2>
+      <p class="g-key"><span><i class="g-fin"></i>Final exam</span><span><i class="g-mid"></i>Mid</span><span><i class="g-cw"></i>Assignments, labs, projects</span></p></div>
+      ${group('core', 'Compulsory')}${group('elective', 'Electives')}</section>`;
+  }
+
   function shelf() {
     document.title = 'Year 4 Semester 2 | Learn with SACHI';
     main.innerHTML = `
@@ -39,13 +62,15 @@
         <h1 tabindex="-1">Your last semester, on one shelf.</h1>
         <div class="intro-side">
           <p>Year 4 Semester 2, BSc IT at SLIIT. Three compulsory modules and five electives. Take a book to open it.</p>
-          <a class="btn" href="#/present/1">See the semester guide</a>
+          <button type="button" class="btn" data-glance>All modules at a glance</button>
+          <a class="more" href="#/present/1">See it as slides</a>
         </div>
       </section>
       <section class="shelf" aria-label="Module shelf">
         <div class="bay bay-core"><ul>${M.filter((m) => m.kind === 'core').map(book).join('')}</ul><h2>Compulsory</h2></div>
         <div class="bay bay-el"><ul>${M.filter((m) => m.kind === 'elective').map(book).join('')}</ul><h2>Electives</h2></div>
       </section>
+      ${glance()}
       <section class="enrol">
         <div class="enrol-head"><h2>Get enrolled</h2>
         <p>If CourseWeb asks for an enrolment key, it is the module code. Tick each one off when you are in.</p></div>
@@ -96,10 +121,10 @@ return `<h2>Contents</h2><p class="src">Written from the lecture slides. ${esc(m
   }
   function exams(m) {
     const g = m.guide;
-    return g && g.exams ? `<section><h2>Exams and assessments</h2><p class="src">${esc(g.from || m.source)} Your batch may be different.</p><dl>${g.exams.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : '';
+    return g && g.exams ? `<section><h2>Exams and assessments</h2><p class="src">${esc(g.from || m.source)}</p><dl>${g.exams.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : '';
   }
   function before(m) {
-    return m.guide ? `<section><h2>Before the semester starts</h2><p class="src">Our suggestions, not from SLIIT.</p><ul class="prep">${m.guide.prep.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
+    return m.guide ? `<section><h2>Before the semester starts</h2><ul class="prep">${m.guide.prep.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
   }
   function jump(m, view) {
     return m.lectures.length ? `<ol class="jump" aria-label="${unit(m)}s">${m.lectures.map((l) => `<li>${view === 'practice' ? `<button type="button" data-jump="${l.n}">` : `<a href="#/${m.code}/${l.n}" ${String(l.n) === view ? 'aria-current="page"' : ''}>`}<span>${l.n}</span>${esc(l.title)}${view === 'practice' ? '</button>' : '</a>'}</li>`).join('')}</ol>` : '';
@@ -198,6 +223,11 @@ return `<h2>Contents</h2><p class="src">Written from the lecture slides. ${esc(m
     setTimeout(() => { label.textContent = 'Copy key'; }, 1600);
   }
   main.addEventListener('click', (e) => {
+    if (e.target.closest('[data-glance]')) {
+      const h = document.querySelector('#glance h2');
+      document.getElementById('glance').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      h.focus({ preventScroll: true }); return;
+    }
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.copy) copy(b);
     else if (b.dataset.jump) {

@@ -1,7 +1,7 @@
 /* IT4020 notes and practice, written from "Modern Topics In IT (IT4020) All In One.pdf". p = [first, last] PDF page. */
 Object.assign(window.MODULES.find((m) => m.code === 'IT4020'), {
   about: 'Modular Java with OSGi, refactoring, lambdas, microservices, Azure, augmented reality and virtual reality.',
-  assess: 'Final exam 50%, assignments 50% (from the 2017 outline, check CourseWeb)',
+  assess: 'Final exam 50%, assignments 50% (from the 2017 outline)',
   unit: 'Part', unitNote: 'Parts follow the order of the slides, because the lecture numbers on the slides repeat.',
   lectures: [
     { n: 1, title: 'Modular development with OSGi', topics: [

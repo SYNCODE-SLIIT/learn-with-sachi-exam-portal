@@ -12,8 +12,10 @@
       ask: ['What took much longer than you expected?', 'What did the panel ask in the viva?', 'How did you handle a group member who fell behind?']
     },
     IT4020: {
-      split: [['Final exam', 50], ['Assignments', 50]], from: 'From the 2017 outline.',
-      prep: ['Revise Java interfaces, inner classes and collections. Lambdas build on them.', 'Rewrite five anonymous classes as lambda expressions.', 'Clean up one long method from an old project.', 'Build two small APIs and put a gateway in front of them.'],
+      split: [['Final exam', 50], ['Assignment 2', 25], ['Assignment 1', 20], ['Lab submissions', 5]], from: 'From the 2026 Semester 1 lecture content list.',
+      exams: [['Assignment 1', 'Based on AI tools.'], ['Assignment 2', 'Based on microservices.'], ['Labs', 'Lab sessions are submitted and marked.']],
+      prepKeys: [4, 3, 5, 6],
+      prep: ['Try two or three GenAI tools and practise writing clear prompts.', 'Build two small APIs and put a gateway in front of them.', 'Deploy one small app or function to a free cloud account.', 'Learn the difference between AR and VR.'],
       ask: ['What were the assignments, and how big were they?', 'Which topics came up in the final exam?', 'Did the topics change for your batch?']
     },
     IT4070: {

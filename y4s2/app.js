@@ -62,8 +62,9 @@
         <h1 tabindex="-1">Your last semester, on one shelf.</h1>
         <div class="intro-side">
           <p>Year 4 Semester 2, BSc IT at SLIIT. Three compulsory modules and five electives. Take a book to open it.</p>
-          <button type="button" class="btn" data-glance>All modules at a glance</button>
-          <a class="more" href="#/present/1">See it as slides</a>
+          <div class="intro-links"><button type="button" class="btn" data-glance>All modules at a glance</button>
+          <a class="more" href="#/talk">Speaker slides</a>
+          <a class="more" href="#/present/1">Full guide</a></div>
         </div>
       </section>
       <section class="shelf" aria-label="Module shelf">
@@ -200,8 +201,10 @@ return `<h2>Contents</h2><p class="src">Written from the lecture slides. ${esc(m
   function route() {
     const [, code, view] = location.hash.split('/');
     const from = spine; spine = null;
-    if (code === 'present') { last = null; first = false; window.PRESENT.show(+view || 1); return; }
+    if (code === 'present') { window.TALK.hide(); last = null; first = false; window.PRESENT.show(+view || 1); return; }
     window.PRESENT.hide();
+    if (code === 'talk') { last = null; first = false; window.TALK.show(location.hash.split('/').slice(2)); return; }
+    window.TALK.hide();
     const m = current(), draw = () => { if (m) modulePage(m, view); else shelf(); if (!first) window.scrollTo(0, 0); };
     if (m && last && last.m === m) window.BOOK.turn(main, pos(m, view) - last.p, draw); else draw();
     if (m && from) window.BOOK.open(main.querySelector('.open'), from);

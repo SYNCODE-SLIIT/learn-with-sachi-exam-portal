@@ -34,7 +34,7 @@
     const mine = end;
     if (from) {
       const k = from.height / h, sp = el('fly-spine', fly);
-      sp.style.width = from.width / k + 'px'; sp.style.left = -from.width / k + 'px'; sp.textContent = cover.querySelector('h1, h2').textContent;
+      sp.style.width = from.width / k + 'px'; sp.style.left = -from.width / k + 'px'; const st = document.createElement('span'); st.textContent = cover.querySelector('h1, h2').textContent; sp.append(st);
       const x = from.right - p.left, y = from.top + from.height / 2 - (p.top + h / 2);
       await run(fly, [
         { transform: `translate(${x}px,${y}px) scale(${k}) rotateY(90deg)` },

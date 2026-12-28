@@ -1,7 +1,8 @@
 /* IT4130 notes and practice, written from "Image Understanding & Processing (IT4130) All in one.pdf". p = [first, last] PDF page. */
 Object.assign(window.MODULES.find((m) => m.code === 'IT4130'), {
   about: 'How images are digitised, enhanced, filtered and measured, from pixels and histograms to edges, shapes and colour.',
-  assess: 'Final exam 50%, mid-term 20%, continuous assessment 30% (practical and tutorial)',
+  credits: '4 credits',
+  assess: 'Final exam 50%, mid-term 20%, practical test 15%, tutorial test 15%',
   lectures: [
     { n: 1, title: 'Introduction', topics: [
       { id: 'ip1a', t: 'Why process images', p: [6, 32], notes: ['Two main motivations: improving pictures for people, and letting machines extract information from them. Efficient storage and transmission is the third use.', 'For people: noise filtering, contrast enhancement, de-blurring, medical imaging, remote sensing, weather and astronomy.', 'For machines: product inspection, target tracking, fingerprint recognition, satellite crop and weather analysis.', 'Video sequence processing is mostly about detecting moving parts: surveillance, trajectories, organ boundaries.'] },

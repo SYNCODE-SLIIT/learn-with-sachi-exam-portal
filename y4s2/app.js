@@ -15,7 +15,7 @@
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage blocked */ } };
   const toggle = (group, id) => { if (S[group][id]) delete S[group][id]; else S[group][id] = 1; save(); return !!S[group][id]; };
 
-  const items = (m) => m.marks || (m.lectures.length ? m.lectures.flatMap((l) => l.topics) : m.indicative || []);
+  const items = (m) => m.marks || m.lectures.flatMap((l) => l.topics);
   const doneCount = (m) => items(m).filter((t) => S.done[t.id]).length;
 
   /* ---------- shelf ---------- */
@@ -81,10 +81,6 @@
 return `<h2>Contents</h2><p class="src">Written from the lecture slides. ${esc(m.unitNote || '')} Open one, then turn the pages with the arrow keys.</p>
         <ol class="toc">${m.lectures.map((l) => { const d = l.topics.filter((t) => S.done[t.id]).length; return `<li><a href="#/${m.code}/${l.n}"><b>${l.n}</b><span>${esc(l.title)}<small>${esc(l.topics.map((t) => t.t).join(', '))}</small></span><i>${d}/${l.topics.length}</i></a></li>`; }).join('')}</ol>`;
     }
-    if (m.indicative) {
-      return `<h2>Contents</h2><p class="src">Indicative topics: common ground for this subject, not taken from SLIIT slides. Check them against your module outline.</p>
-        <ol class="topics">${m.indicative.map((t, i) => topic(m, t, i)).join('')}</ol>`;
-    }
     return `<h2>Contents</h2><p class="blank">No topics yet. They will appear here once the module outline is added. Until then, use the CourseWeb page.</p>`;
   }
 
@@ -93,10 +89,14 @@ return `<h2>Contents</h2><p class="src">Written from the lecture slides. ${esc(m
   /* lecture list on the cover: jumps within the page, on notes and practice alike */
   function lecture(m, l) {
     const i = m.lectures.indexOf(l), p = m.lectures[i - 1], n = m.lectures[i + 1];
-    return `<p class="lec-no">${unit(m)} ${l.n} of ${m.lectures.length}</p><h2>${esc(l.title)}</h2>
+    return `<p class="lec-no">${unit(m)} ${l.n} of ${m.lectures[m.lectures.length - 1].n}</p><h2>${esc(l.title)}</h2>
       <p class="src">Open a topic to read it. Tick it when you know it.</p>
       <ol class="topics">${l.topics.map((t, k) => topic(m, t, k)).join('')}</ol>
       <nav class="turn" aria-label="${unit(m)}s"><a href="#/${m.code}${p ? '/' + p.n : ''}">${p ? 'Back: ' + esc(p.title) : 'Back to contents'}</a>${n ? `<a class="btn" href="#/${m.code}/${n.n}">Next: ${esc(n.title)}</a>` : m.quiz ? `<a class="btn" href="#/${m.code}/practice">Practise this module</a>` : ''}</nav>`;
+  }
+  function exams(m) {
+    const g = m.guide;
+    return g && g.exams ? `<section><h2>Exams and assessments</h2><p class="src">${esc(g.from || m.source)} Your batch may be different.</p><dl>${g.exams.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : '';
   }
   function before(m) {
     return m.guide ? `<section><h2>Before the semester starts</h2><p class="src">Our suggestions, not from SLIIT.</p><ul class="prep">${m.guide.prep.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '';
@@ -109,7 +109,7 @@ return `<h2>Contents</h2><p class="src">Written from the lecture slides. ${esc(m
   let score = { right: 0, seen: 0 };
   function practice(m) {
     score = { right: 0, seen: 0 };
-    return `<h2>Practice</h2><p class="src">${m.quiz.length} questions written from the slides. They are not past paper questions.</p>
+    return `<h2>Practice</h2><p class="src">${m.quiz.length} questions ${esc(m.quizNote || 'written from the slides')}. They are not past paper questions.</p>
       <div class="score"><p id="score">0 of ${m.quiz.length} answered</p><button type="button" class="key" data-again>Start again</button></div>` +
       m.lectures.map((l) => `<section class="lec" id="lec-${l.n}"><h3 tabindex="-1">${unit(m)} ${l.n}: ${esc(l.title)}</h3><ol class="qs">${m.quiz.map((q, i) => [q, i]).filter(([q]) => q[0] === l.n).map(([q, i]) => `<li class="q" data-q="${i}"><p id="q${i}">${esc(q[1])}</p>
         <div role="group" aria-labelledby="q${i}">${shuffle([0, 1, 2, 3]).map((o) => `<button type="button" data-opt="${o}">${esc(q[2][o])}</button>`).join('')}</div><p class="why" role="status"></p></li>`).join('')}</ol></section>`).join('');
@@ -148,7 +148,7 @@ return `<h2>Contents</h2><p class="src">Written from the lecture slides. ${esc(m
         <div class="page">
           ${m.quiz ? `<nav class="seg tabs" aria-label="${esc(m.name)}"><a href="#/${m.code}" ${quiz ? '' : 'aria-current="page"'}>Notes</a><a href="#/${m.code}/practice" ${quiz ? 'aria-current="page"' : ''}>Practice</a></nav>` : ''}
           <section>${quiz ? practice(m) : lec ? lecture(m, lec) : contents(m)}</section>
-          ${quiz || lec ? '' : before(m)}
+          ${quiz || lec ? '' : exams(m) + before(m)}
           ${quiz || lec ? '' : `<section><h2>Module details</h2><dl>
             ${m.credits ? `<div><dt>Credits</dt><dd>${esc(m.credits)}</dd></div>` : ''}
             ${m.assess ? `<div><dt>Marks</dt><dd>${esc(m.assess)}</dd></div>` : ''}

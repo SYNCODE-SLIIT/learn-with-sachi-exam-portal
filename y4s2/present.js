@@ -5,20 +5,20 @@
   const pct = (m) => m.marks ? m.marks.map((x) => [x.t, x.w]) : m.guide.split;
 
   const bars = (rows) => { const top = Math.max(...rows.map((x) => x[1])); return `<ul class="pv-bars">${rows.map(([t, w]) => `<li><span>${E(t)}</span><i style="--w:${w / top * 100}%"></i><b>${w}%</b></li>`).join('')}</ul>`; };
-  const checks = (list, id) => `<ul class="pv-check">${list.map((x, i) => `<li><label><input type="checkbox" data-ready="${id}-${i}" ${A.S.ready[id + '-' + i] ? 'checked' : ''}><span>${E(x)}</span></label></li>`).join('')}</ul>`;
+  const keyOf = (list, i) => list ? list[i] : i;
+  const checks = (list, id, keys) => `<ul class="pv-check">${list.map((x, i) => `<li><label><input type="checkbox" data-ready="${id}-${keyOf(keys, i)}" ${A.S.ready[id + '-' + keyOf(keys, i)] ? 'checked' : ''}><span>${E(x)}</span></label></li>`).join('')}</ul>`;
 
   /* pages inside each module's book */
   const PAGES = [
     ['Inside', (m) => m.lectures.length
       ? `<h2>What is inside</h2><div class="pv-in"><ol>${m.lectures.map((l, i) => `<li><button type="button" data-lec="${i}" aria-pressed="${!i}"><b>${l.n}</b>${E(l.title)}</button></li>`).join('')}</ol><div class="pv-top" aria-live="polite">${topics(m, 0)}</div></div>`
-      : m.indicative ? `<h2>What is inside</h2><ol class="pv-list">${m.indicative.map((t) => `<li>${E(t.t)}</li>`).join('')}</ol><p class="pv-src">Common topics for this subject, not taken from SLIIT slides. Ask the seniors what is really covered.</p>`
       : m.marks ? `<h2>What is inside</h2><p class="pv-lead">One group project, marked in stages all year. There is no written paper to cram for.</p><ol class="pv-list">${m.marks.map((x) => `<li>${E(x.t)}</li>`).join('')}</ol>`
       : `<h2>What is inside</h2><p class="pv-lead">We do not have the outline for this one yet. Ask the seniors what it covered for them.</p>`],
     ['Marks', (m) => pct(m)
-      ? `<h2>How it is marked</h2>${bars(pct(m))}<p class="pv-src">${E(m.guide.from || m.source)}</p>${m.guide.mid ? `<p class="pv-ask">${E(m.guide.mid)} Ask the seniors.</p>` : ''}`
+      ? `<h2>How it is marked</h2>${bars(pct(m))}${m.guide.exams && !m.marks ? `<dl class="pv-ex">${m.guide.exams.map(([k, v]) => `<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>` : ''}<p class="pv-src">${E(m.guide.from || m.source)}</p>`
       : `<h2>How it is marked</h2><p class="pv-lead">Not confirmed yet. Ask the seniors about the mid, the final and the assignments, then check CourseWeb.</p>`],
-    ['Prepare', (m) => `<h2>Before it starts</h2>${checks(m.guide.prep, m.code)}<p class="pv-src">Our suggestions, not from SLIIT. Ask the seniors what they would add.</p>`],
-    ['Ask', (m) => `<h2>Ask the seniors</h2><div class="pv-qs">${m.guide.ask.map((q, i) => `<label><span>${E(q)}</span><textarea rows="2" data-said="${m.code}-${i}" placeholder="Type their answer">${E(A.S.said[m.code + '-' + i] || '')}</textarea></label>`).join('')}</div><p class="pv-src">Answers are saved in this browser only, and collected on the last slide.</p>`]
+    ['Prepare', (m) => `<h2>Before it starts</h2>${checks(m.guide.prep, m.code, m.guide.prepKeys)}<p class="pv-src">Our suggestions, not from SLIIT. Ask the seniors what they would add.</p>`],
+    ['Ask', (m) => `<h2>Ask the seniors</h2><div class="pv-qs">${m.guide.ask.map((q, i) => `<label><span>${E(q)}</span><textarea rows="2" data-said="${m.code}-${keyOf(m.guide.askKeys, i)}" placeholder="Type their answer">${E(A.S.said[m.code + '-' + keyOf(m.guide.askKeys, i)] || '')}</textarea></label>`).join('')}</div><p class="pv-src">Answers are saved in this browser only, and collected on the last slide.</p>`]
   ];
   const topics = (m, i) => `<h3>${E(m.lectures[i].title)}</h3><ul>${m.lectures[i].topics.map((t) => `<li>${E(t.t)}</li>`).join('')}</ul><a href="#/${m.code}/${m.lectures[i].n}">Read the notes</a>`;
 
@@ -31,7 +31,7 @@
   const spines = (list) => `<ul class="pv-shelf">${list.map((m) => `<li><a class="b-${m.code}" href="#/present/${first(m)}"><span>${E(m.name)}</span><b>${m.code}</b></a></li>`).join('')}</ul>`;
 
   function said() {
-    const got = A.M.map((m) => [m, m.guide.ask.map((q, i) => [q, (A.S.said[m.code + '-' + i] || '').trim()]).filter((x) => x[1])]).filter((x) => x[1].length);
+    const got = A.M.map((m) => [m, [...m.guide.ask.map((q, i) => [q, keyOf(m.guide.askKeys, i)]), ...Object.entries(m.guide.askedBefore || {}).map(([k, q]) => [q, k])].map(([q, k]) => [q, (A.S.said[m.code + '-' + k] || '').trim()]).filter((x) => x[1])]).filter((x) => x[1].length);
     return got;
   }
   function build() {

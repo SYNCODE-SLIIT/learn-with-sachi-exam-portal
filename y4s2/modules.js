@@ -38,7 +38,7 @@ window.MODULES = [
     lectures: [], files: []
   },
   {
-    code: 'IT4070', name: 'Preparation for the Professional World', kind: 'core', cw: 1597, intake: '2023 February', credits: '2 credits, non-GPA (check CourseWeb)',
+    code: 'IT4070', name: 'Preparation for the Professional World', kind: 'core', cw: 1597, intake: '2023 February', credits: '2 credits, non-GPA',
     about: 'The career-readiness module. The contents page will be filled in from the module outline.',
     lectures: [], files: []
   },

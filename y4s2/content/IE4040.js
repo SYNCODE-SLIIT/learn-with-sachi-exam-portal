@@ -3,7 +3,7 @@ Object.assign(window.MODULES.find((m) => m.code === 'IE4040'), {
   about: 'Protecting information and checking that the protection works: risk, malware, forensics, auditing, Sri Lankan cyber law and attack frameworks.',
   assess: 'Final exam 50%, group assignment 30%, labs 20%',
   credits: '4 credits',
-  unit: 'Part', unitNote: 'Part 11 is general theory, because we found no slides for those topics. The law parts are study notes, not legal advice.',
+  unit: 'Part', unitNote: 'Part 11 is general theory, because we found no slides for those topics.',
   quizNote: 'written from the lecture topics',
   lectures: [
     { n: 1, title: 'Basics of computer security', topics: [

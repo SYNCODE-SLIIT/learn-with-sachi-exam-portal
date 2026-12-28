@@ -13,11 +13,11 @@
     ['Inside', (m) => m.lectures.length
       ? `<h2>What is inside</h2><div class="pv-in"><ol>${m.lectures.map((l, i) => `<li><button type="button" data-lec="${i}" aria-pressed="${!i}"><b>${l.n}</b>${E(l.title)}</button></li>`).join('')}</ol><div class="pv-top" aria-live="polite">${topics(m, 0)}</div></div>`
       : m.marks ? `<h2>What is inside</h2><p class="pv-lead">One group project, marked in stages all year. There is no written paper to cram for.</p><ol class="pv-list">${m.marks.map((x) => `<li>${E(x.t)}</li>`).join('')}</ol>`
-      : `<h2>What is inside</h2><p class="pv-lead">We do not have the outline for this one yet. Ask the seniors what it covered for them.</p>`],
+      : `<h2>What is inside</h2><p class="pv-lead">The topics for this one are still to come.</p>`],
     ['Marks', (m) => pct(m)
       ? `<h2>How it is marked</h2>${bars(pct(m))}${m.guide.exams && !m.marks ? `<dl class="pv-ex">${m.guide.exams.map(([k, v]) => `<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>` : ''}<p class="pv-src">${E(m.guide.from || m.source)}</p>`
-      : `<h2>How it is marked</h2><p class="pv-lead">Not confirmed yet. Ask the seniors about the mid, the final and the assignments, then check CourseWeb.</p>`],
-    ['Prepare', (m) => `<h2>Before it starts</h2>${checks(m.guide.prep, m.code, m.guide.prepKeys)}<p class="pv-src">Our suggestions, not from SLIIT. Ask the seniors what they would add.</p>`],
+      : `<h2>How it is marked</h2><p class="pv-lead">Marks to be confirmed.</p>`],
+    ['Prepare', (m) => `<h2>Before it starts</h2>${checks(m.guide.prep, m.code, m.guide.prepKeys)}`],
     ['Ask', (m) => `<h2>Ask the seniors</h2><div class="pv-qs">${m.guide.ask.map((q, i) => `<label><span>${E(q)}</span><textarea rows="2" data-said="${m.code}-${keyOf(m.guide.askKeys, i)}" placeholder="Type their answer">${E(A.S.said[m.code + '-' + keyOf(m.guide.askKeys, i)] || '')}</textarea></label>`).join('')}</div><p class="pv-src">Answers are saved in this browser only, and collected on the last slide.</p>`]
   ];
   const topics = (m, i) => `<h3>${E(m.lectures[i].title)}</h3><ul>${m.lectures[i].topics.map((t) => `<li>${E(t.t)}</li>`).join('')}</ul><a href="#/${m.code}/${m.lectures[i].n}">Read the notes</a>`;
@@ -40,7 +40,7 @@
       { t: 'Start', h: () => `<div class="pv-title"><h1 tabindex="-1">Before you start your last semester</h1><p>Year 4 Semester 2, BSc IT at SLIIT. What each module covers, how it is marked, and what seniors wish they had known.</p><button type="button" class="btn" data-go="1">Start</button></div>` },
       { t: 'The semester', h: () => `<div class="pv-wide"><h1 tabindex="-1">Eight books, not all of them yours</h1><div class="pv-two"><div>${spines(core)}<h2>Compulsory, everyone takes these</h2></div><div>${spines(el)}<h2>Electives, you choose</h2></div></div></div>` },
       ...core.flatMap((m) => PAGES.map((p, k) => ({ t: m.code + ' ' + p[0], m, k, h: () => bookSlide(m, k) }))),
-      { t: 'Choosing electives', h: () => `<div class="pv-wide"><h1 tabindex="-1">Which electives suit you?</h1><ul class="pv-suits">${el.map((m) => `<li><a class="b-${m.code}" href="#/present/${first(m)}"><b>${E(m.name)}</b><span>${E(m.guide.suits)}</span></a></li>`).join('')}</ul><p class="pv-note">Our suggestions, not from SLIIT. Ask the seniors before you decide.</p></div>` },
+      { t: 'Choosing electives', h: () => `<div class="pv-wide"><h1 tabindex="-1">Which electives suit you?</h1><ul class="pv-suits">${el.map((m) => `<li><a class="b-${m.code}" href="#/present/${first(m)}"><b>${E(m.name)}</b><span>${E(m.guide.suits)}</span></a></li>`).join('')}</ul></div>` },
       ...el.flatMap((m) => PAGES.map((p, k) => ({ t: m.code + ' ' + p[0], m, k, h: () => bookSlide(m, k) }))),
       { t: 'Checklist', h: () => `<div class="pv-wide pv-ready"><h1 tabindex="-1">Do these before week one</h1>${checks(window.READY, 'all')}</div>` },
       { t: 'What seniors said', h: () => { const g = said(); return `<div class="pv-wide pv-said"><h1 tabindex="-1">What the seniors said</h1>${g.length ? `<button type="button" class="btn" data-copysaid>Copy all answers</button><div>${g.map(([m, qs]) => `<section class="b-${m.code}"><h2>${E(m.name)}</h2>${qs.map(([q, a]) => `<h3>${E(q)}</h3><p>${E(a)}</p>`).join('')}</section>`).join('')}</div>` : `<p class="pv-lead">Nothing written down yet. Type answers on each module’s Ask page and they will collect here.</p>`}</div>`; } }
